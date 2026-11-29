@@ -42,25 +42,6 @@ async function opretPatient(cpr, navn) {
   return result.rows[0];
 }
 
-// Gemmer én testmåling, springer over hvis tidspunktet findes
-async function opretMaaling(patientId, tidspunkt, glukose) {
-  const result = await pool.query(
-    "INSERT INTO maalinger (patient_id, tidspunkt, glukose_mmol) VALUES ($1, $2, $3) ON CONFLICT (patient_id, tidspunkt) DO NOTHING RETURNING tidspunkt, glukose_mmol",
-    [patientId, tidspunkt, glukose]
-  );
-  return result.rows[0];
-}
-
-// Ændrer værdien af én eksisterende måling
-async function aendrMaaling(patientId, tidspunkt, glukose) {
-  const result = await pool.query(
-    "UPDATE maalinger SET glukose_mmol = $3 WHERE patient_id = $1 AND tidspunkt = $2 RETURNING tidspunkt, glukose_mmol",
-    [patientId, tidspunkt, glukose]
-  );
-  return result.rows[0];
-}
-
 module.exports = {
-  hentPatienter, hentPatientMedCpr, hentMaalingerSeneste14Dage, opretPatient,
-  opretMaaling, aendrMaaling
+  hentPatienter, hentPatientMedCpr, hentMaalingerSeneste14Dage, opretPatient
 };
