@@ -228,7 +228,7 @@ app.post("/api/symptomer", kraevLogin, async (req, res) => {
 
   // Tomme felter eller kun mellemrum giver 400
   if (!patient_id || !String(tidspunkt ?? "").trim() || !String(beskrivelse ?? "").trim()) {
-    return res.status(400).json({ error: "patient_id, tidspunkt and beskrivelse are required" });
+    return res.status(400).json({ error: "Please fill in the date, time and a description of your symptoms" });
   }
 
   // patient_id skal være et helt tal
